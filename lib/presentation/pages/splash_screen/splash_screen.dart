@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:create_base/app/routers/router_name.dart';
-import 'package:create_base/core/di/locator.dart';
+import 'package:create_base/presentation/app/routers/router_name.dart';
 import 'package:create_base/core/local/hive_storage.dart';
+import 'package:create_base/di/locator.dart' show getIt;
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';

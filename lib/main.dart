@@ -1,5 +1,5 @@
 import 'package:create_base/app.dart';
-import 'package:create_base/core/di/locator.dart';
+import 'package:create_base/di/locator.dart';
 import 'package:create_base/core/local/hive_storage.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';

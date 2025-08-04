@@ -1,8 +1,8 @@
-import 'package:create_base/app/routers/app_router.dart';
-import 'package:create_base/core/di/locator.dart';
+import 'package:create_base/presentation/app/routers/app_router.dart';
+import 'package:create_base/di/locator.dart';
 import 'package:create_base/core/local/hive_storage.dart';
 import 'package:create_base/core/theme/bloc/theme_bloc.dart';
-import 'package:create_base/utils/device/web_material_scroll.dart';
+import 'package:create_base/core/utils/device/web_material_scroll.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
