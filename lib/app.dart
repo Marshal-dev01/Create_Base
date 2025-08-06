@@ -1,11 +1,11 @@
-import 'package:create_base/presentation/app/routers/app_router.dart';
+import 'package:create_base/router/app_router.dart';
 import 'package:create_base/di/locator.dart';
-import 'package:create_base/core/local/hive_storage.dart';
 import 'package:create_base/core/theme/bloc/theme_bloc.dart';
-import 'package:create_base/core/utils/device/web_material_scroll.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'data/sources/local/global_storage.dart';
 
 class App extends StatelessWidget {
   final GlobalStorage storage;
@@ -34,7 +34,6 @@ class App extends StatelessWidget {
                     theme: state.appTheme,
                     themeMode: ThemeMode.light,
                     debugShowCheckedModeBanner: false,
-                    scrollBehavior: MyCustomScrollBehavior(),
                     routerDelegate: AppRouter.router.routerDelegate,
                     routeInformationParser:
                         AppRouter.router.routeInformationParser,

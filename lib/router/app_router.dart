@@ -1,6 +1,8 @@
-import 'package:create_base/app/routers/router_name.dart';
-import 'package:create_base/presentation/pages/splash_screen/splash_screen.dart';
+
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
+import 'router_name.dart';
 
 class AppRouter {
   static final GoRouter router =
@@ -8,7 +10,9 @@ class AppRouter {
     GoRoute(
       path: RouterName.splashScreen,
       name: RouterName.splashScreen,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) =>  Container(
+        child: Text('Splash Screen'),
+      ),
     )
   ]);
 }
