@@ -1,4 +1,4 @@
-import 'package:create_base/data/dio/result.dart';
+import 'package:study_flow_v1/data/dio/result.dart';
 
 typedef Decoder<T> = T Function(dynamic data);
 

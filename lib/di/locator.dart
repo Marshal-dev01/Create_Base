@@ -1,5 +1,5 @@
-import 'package:create_base/core/local/hive_storage.dart';
-import 'package:create_base/data/dio/dio_client.dart';
+import 'package:study_flow_v1/core/local/hive_storage.dart';
+import 'package:study_flow_v1/data/dio/dio_client.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 

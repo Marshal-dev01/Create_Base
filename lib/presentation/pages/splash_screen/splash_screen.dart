@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:create_base/presentation/app/routers/router_name.dart';
-import 'package:create_base/core/local/hive_storage.dart';
-import 'package:create_base/di/locator.dart' show getIt;
+import 'package:study_flow_v1/presentation/app/routers/router_name.dart';
+import 'package:study_flow_v1/core/local/hive_storage.dart';
+import 'package:study_flow_v1/di/locator.dart' show getIt;
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -45,41 +45,18 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: Stack(
-        alignment: Alignment.center,
+    return const Scaffold(
+      backgroundColor: Colors.blue,
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Positioned(
-            width: _size,
-            height: _size,
-            child: Center(
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 1300),
-                curve: Curves.easeInOut,
-                width: _size,
-                height: _size,
-                decoration: const BoxDecoration(
-                  color: Color.fromARGB(255, 185, 221, 250),
-                  shape: BoxShape.circle,
-                ),
-              ),
+          Text(
+            "H Y P E R  T E C H",
+            style: TextStyle(
+              fontSize: 25,
+              fontWeight: FontWeight.w800,
+              color: Colors.white,
             ),
-          ),
-          const Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // HyperAnimationLoad(),
-              Gap(10),
-              Text(
-                "H Y P E R  T E C H",
-                style: TextStyle(
-                  fontSize: 25,
-                  fontWeight: FontWeight.w800,
-                  color: Colors.white,
-                ),
-              ),
-            ],
           ),
         ],
       ),

@@ -1,5 +1,5 @@
 import 'package:bloc/bloc.dart';
-import 'package:create_base/core/local/hive_storage.dart';
+import 'package:study_flow_v1/core/local/hive_storage.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

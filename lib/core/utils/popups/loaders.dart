@@ -1,6 +1,7 @@
-import 'package:create_base/core/constants/colors.dart';
-import 'package:create_base/utils/helpers/helper_functions.dart';
+import 'package:study_flow_v1/core/constants/colors.dart';
 import 'package:flutter/material.dart';
+
+import '../helpers/helper_functions.dart';
 
 class TLoaders {
   static hideSnackBar(BuildContext context) =>

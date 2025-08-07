@@ -1,4 +1,4 @@
-import 'package:create_base/data/dio/result_decoder.dart';
+import 'package:study_flow_v1/data/dio/result_decoder.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'api_result.freezed.dart';

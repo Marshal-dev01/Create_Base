@@ -1,4 +1,4 @@
-import 'package:create_base/data/models/pagination/pagination.model.dart';
+import 'package:study_flow_v1/data/models/pagination/pagination.model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'pagination_response.g.dart';

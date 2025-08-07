@@ -1,26 +1,24 @@
 import 'dart:io';
 
-import 'package:create_base/core/constants/app_constant.dart';
-import 'package:create_base/core/local/hive_storage.dart';
-import 'package:create_base/utils/exceptions/log_dio_exception.dart';
+import 'package:study_flow_v1/core/constants/app_constant.dart';
+import 'package:study_flow_v1/core/config/environment.dart';
+import 'package:study_flow_v1/core/local/hive_storage.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:flutter/foundation.dart';
+
+import '../../core/utils/exceptions/log_dio_exception.dart';
 
 class DioClient {
   late Dio _dio;
   final GlobalStorage _localStorage;
   final List<Interceptor>? interceptors;
 
-  DioClient(
-    Dio dio,
-    this._localStorage, {
-    this.interceptors,
-  }) {
+  DioClient(Dio dio, this._localStorage, {this.interceptors}) {
     _dio = dio;
 
     _dio
-      ..options.baseUrl = AppConstants.baseUrl
+      ..options.baseUrl = Environment.baseUrl
       ..options.connectTimeout = const Duration(seconds: 15)
       ..options.receiveTimeout = const Duration(seconds: 60)
       ..httpClientAdapter;
@@ -30,39 +28,47 @@ class DioClient {
     }
     // ADD TOKEN
     // ADD LOG
-    _dio.interceptors.add(InterceptorsWrapper(onRequest: (options, handler) {
-      final token = _localStorage.accessToken;
-      options.headers['Content-Type'] = 'application/json; charset=UTF-8';
-      if (token != null) {
-        options.headers['Authorization'] = 'Bearer $token';
-      }
-      // if (kDebugMode) {
-      print('Request: ${options.method} ${options.path}');
-      print('Request Headers: ${options.headers}');
-      print('Request Data: ${options.data}');
-      // }
+    _dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          final token = _localStorage.accessToken;
+          options.headers['Content-Type'] = 'application/json; charset=UTF-8';
+          if (token != null) {
+            options.headers['Authorization'] = 'Bearer $token';
+          }
+          // if (kDebugMode) {
+          if (Environment.enableLogging) {
+            print('Request: ${options.method} ${options.path}');
+            print('Request Headers: ${options.headers}');
+            print('Request Data: ${options.data}');
+          }
 
-      return handler.next(options);
-    }, onResponse: (response, handler) {
-      if (kDebugMode) {
-        print('Response Status Code: ${response.statusCode}');
-        print('Response Data: ${response.data}');
-      }
+          return handler.next(options);
+        },
+        onResponse: (response, handler) {
+          if (Environment.enableLogging) {
+            print('Response Status Code: ${response.statusCode}');
+            print('Response Data: ${response.data}');
+          }
 
-      return handler.next(response);
-    }, onError: (DioException error, handler) {
-      if (kDebugMode) {
-        print("Error intercepted: ${error.response?.statusCode}");
-        print("Error response: ${error.response?.data}");
-      }
-      handler.next(error);
-    }));
+          return handler.next(response);
+        },
+        onError: (DioException error, handler) {
+          if (Environment.enableLogging) {
+            print("Error intercepted: ${error.response?.statusCode}");
+            print("Error response: ${error.response?.data}");
+          }
+          handler.next(error);
+        },
+      ),
+    );
 
     _dio.httpClientAdapter = IOHttpClientAdapter(
       createHttpClient: () {
         // Don't trust any certificate just because their root cert is trusted.
-        final HttpClient client =
-            HttpClient(context: SecurityContext(withTrustedRoots: false));
+        final HttpClient client = HttpClient(
+          context: SecurityContext(withTrustedRoots: false),
+        );
         // You can test the intermediate / root cert here. We just ignore it.
         client.badCertificateCallback =
             ((X509Certificate cert, String host, int port) => true);
@@ -98,12 +104,18 @@ class DioClient {
       // return jsonDecode(response.data);
       return response.data;
     } on SocketException catch (e) {
-      Log.console(e,
-          where: 'GET ${AppConstants.baseUrl}$uri', level: LogLevel.error);
+      Log.console(
+        e,
+        where: 'GET ${AppConstants.baseUrl}$uri',
+        level: LogLevel.error,
+      );
       throw SocketException(e.toString());
     } on FormatException catch (_) {
-      Log.console('Unable to process the data',
-          where: 'GET ${AppConstants.baseUrl}$uri', level: LogLevel.error);
+      Log.console(
+        'Unable to process the data',
+        where: 'GET ${AppConstants.baseUrl}$uri',
+        level: LogLevel.error,
+      );
       throw const FormatException('Unable to process the data');
     } catch (e) {
       rethrow;
@@ -132,8 +144,11 @@ class DioClient {
       debugPrint('response: ${response.data}');
       return response.data;
     } on FormatException catch (_) {
-      Log.console('Unable to process the data',
-          where: 'POST ${AppConstants.baseUrl}$uri', level: LogLevel.error);
+      Log.console(
+        'Unable to process the data',
+        where: 'POST ${AppConstants.baseUrl}$uri',
+        level: LogLevel.error,
+      );
       throw const FormatException('Unable to process the data');
     } catch (e) {
       rethrow;
@@ -162,8 +177,11 @@ class DioClient {
       // return jsonDecode(response.data);
       return response.data;
     } on FormatException catch (_) {
-      Log.console('Unable to process the data',
-          where: 'PATCH ${AppConstants.baseUrl}$uri', level: LogLevel.error);
+      Log.console(
+        'Unable to process the data',
+        where: 'PATCH ${AppConstants.baseUrl}$uri',
+        level: LogLevel.error,
+      );
       throw const FormatException('Unable to process the data');
     } catch (e) {
       rethrow;
@@ -193,8 +211,11 @@ class DioClient {
       return response.data;
     } on FormatException catch (_) {
       debugPrint('Unable to process the data');
-      Log.console('Unable to process the data',
-          where: 'PUT ${AppConstants.baseUrl}$uri', level: LogLevel.error);
+      Log.console(
+        'Unable to process the data',
+        where: 'PUT ${AppConstants.baseUrl}$uri',
+        level: LogLevel.error,
+      );
       throw const FormatException('Unable to process the data');
     } catch (e) {
       rethrow;
@@ -219,8 +240,11 @@ class DioClient {
       // return jsonDecode(response.data);
       return response.data;
     } on FormatException catch (_) {
-      Log.console('Unable to process the data',
-          where: 'DELETE ${AppConstants.baseUrl}$uri', level: LogLevel.error);
+      Log.console(
+        'Unable to process the data',
+        where: 'DELETE ${AppConstants.baseUrl}$uri',
+        level: LogLevel.error,
+      );
       throw const FormatException('Unable to process the data');
     } catch (e) {
       rethrow;
@@ -229,8 +253,6 @@ class DioClient {
 }
 
 //clean token
-
-
 
 // class LoggingInterceptor extends Interceptor {
 //   LoggingInterceptor();
